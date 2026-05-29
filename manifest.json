@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "小红书AI文案助手",
+  "version": "1.0.0",
+  "description": "在小红书编辑页面直接生成AI文案，一键填充标题、正文和话题标签",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://www.xiaohongshu.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.xiaohongshu.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options.html"
+}

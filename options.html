@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>小红书AI文案助手 - 设置</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fafafa;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    h1 {
+      font-size: 20px;
+      color: #ff2442;
+      margin-bottom: 8px;
+    }
+    p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 16px;
+    }
+    input:focus { border-color: #ff6b81; }
+    .save-btn {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #ff2442, #ff8c00);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .save-btn:hover { opacity: 0.9; }
+    .msg {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .msg.success { display: block; background: #ecfdf5; color: #10b981; }
+    .msg.error { display: block; background: #fef2f2; color: #ef4444; }
+    a { color: #ff2442; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚙️ API设置</h1>
+    <p>
+      本扩展使用 DeepSeek AI 生成文案。请前往
+      <a href="https://platform.deepseek.com/" target="_blank">DeepSeek开放平台</a>
+      注册并获取API Key。
+    </p>
+    <label for="apiKey">DeepSeek API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+    <button class="save-btn" onclick="saveKey()">保存</button>
+    <div id="msg" class="msg"></div>
+  </div>
+  <script>
+    // 加载已保存的key
+    chrome.storage.sync.get(['apiKey'], (result) => {
+      if (result.apiKey) {
+        document.getElementById('apiKey').value = result.apiKey;
+      }
+    });
+    function saveKey() {
+      const key = document.getElementById('apiKey').value.trim();
+      if (!key) {
+        showMsg('请输入API Key', 'error');
+        return;
+      }
+      chrome.storage.sync.set({ apiKey: key }, () => {
+        showMsg('✅ 保存成功！', 'success');
+      });
+    }
+    function showMsg(text, type) {
+      const el = document.getElementById('msg');
+      el.textContent = text;
+      el.className = 'msg ' + type;
+    }
+  </script>
+</body>
+</html>
